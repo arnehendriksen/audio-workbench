@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stem-split"
+dynamic = ["version"]
+description = "Split audio files into stems (vocals, drums, bass, guitar, piano, other)"
+requires-python = ">=3.10,<3.15"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "MDBTQ"}]
+dependencies = [
+    "demucs>=4.1",
+    "audio-separator[cpu]>=0.48",
+    "audioread",  # imported by audio-separator 0.48 but not declared by it
+    "numpy>=1.24",
+]
+
+[project.scripts]
+stem-split = "stem_split.cli:main"
+
+[project.urls]
+Repository = "https://github.com/mdbtq/stem-split"
+
+[tool.setuptools.dynamic]
+version = {attr = "stem_split.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
