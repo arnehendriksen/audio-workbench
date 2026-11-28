@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Output the commands write next to their input
+*_locked.*
+*.beats.json
+*_beats*/
+*_stems/
+*_drumkit/

@@ -7,10 +7,11 @@ from unittest import mock
 
 import numpy as np
 
-from stem_split import audio_io, cli
-from stem_split.audio_io import Audio
-from stem_split.pipeline import StemSplitter
-from stem_split.separators import CombinedSeparator
+from audio_workbench.core import audio_io
+from audio_workbench.core.audio_io import Audio
+from audio_workbench.core.separators import CombinedSeparator
+from audio_workbench.stem_split import cli
+from audio_workbench.stem_split.pipeline import StemSplitter
 
 SR = 48000
 
@@ -149,11 +150,11 @@ class Cli(unittest.TestCase):
         self.assertTrue((self.tmp / "in" / "a_stems").is_dir())
 
 
-@unittest.skipUnless(os.environ.get("STEM_SPLIT_MODEL_TESTS"),
-                     "set STEM_SPLIT_MODEL_TESTS=1 (downloads the model weights once)")
+@unittest.skipUnless(os.environ.get("AUDIO_WORKBENCH_MODEL_TESTS"),
+                     "set AUDIO_WORKBENCH_MODEL_TESTS=1 (downloads the model weights once)")
 class RealModels(unittest.TestCase):
     def test_mono_48k_input_gives_mono_48k_stems_of_equal_length(self):
-        from stem_split.separators import DemucsSeparator
+        from audio_workbench.core.separators import DemucsSeparator
         audio = tone_with_clicks(duration=6.0, channels=1)
         stems = DemucsSeparator("htdemucs").separate(audio)
         self.assertEqual(sorted(stems), ["bass", "drums", "other", "vocals"])

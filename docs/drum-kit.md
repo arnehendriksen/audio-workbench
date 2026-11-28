@@ -6,39 +6,41 @@ drum: the cleanest, fullest hits, chosen so they differ from each other. It
 keeps the drum stem and the one-shots; the separated track per drum is only an
 intermediate step.
 
-Unlike [stem-split](https://github.com/mdbtq/stem-split), it does not try to
+Unlike [stem-split](stem-split.md), it does not try to
 keep every instrument: only the drums matter, so no compromise is made for the
 rest of the mix.
 
 ## Requirements
 
 - Python 3.10–3.14 (3.12 is the tested version; PyTorch has no wheels for
-  3.15 yet). stem-split, Demucs, audio-separator and PyTorch are installed
-  automatically.
+  3.15 yet). Demucs, audio-separator and PyTorch are installed
+  with the `separation` extra.
 - `ffmpeg` / `ffprobe` on PATH
 - [uv](https://docs.astral.sh/uv/) for the install commands below (or pipx)
 - Network access on first use of a model. Demucs weights are cached in
   `~/.cache/huggingface` and loaded offline from then on (no `HF_TOKEN`
   needed); the DrumSep weights (and the RoFormer weights for
   `--remove-vocals`) come through audio-separator and are cached in
-  `~/.cache/stem-split/audio-separator`, shared with stem-split.
+  `~/.cache/audio-workbench/audio-separator` (an existing `~/.cache/stem-split/audio-separator` is reused), shared with stem-split.
 
 ## Install
 
+Part of [audio-workbench](../README.md). Install it with the `separation` extra:
+
 ```bash
-uv tool install --python 3.12 git+https://github.com/mdbtq/drum-kit@v0.2.1
+uv tool install --python 3.12 'audio-workbench[separation] @ git+https://github.com/mdbtq/audio-workbench'
 ```
 
-Or with pipx: `pipx install --python python3.12 git+https://github.com/mdbtq/drum-kit@v0.2.1`.
-From a local checkout: `make build/install`.
+Without the extra, the command stops with a message that names it.
+`awb drum-kit` runs this command; `drum-kit` still works as a short form.
 
 ## Usage
 
 ```bash
-drum-kit track.wav                 # -> track_drumkit/
-drum-kit track.wav -n 5            # 5 one-shots per drum instead of 3
-drum-kit drums.wav --drums         # the input already is a drum stem
-drum-kit a.wav b.wav -o kits/      # one subfolder per track
+awb drum-kit track.wav                 # -> track_drumkit/
+awb drum-kit track.wav -n 5            # 5 one-shots per drum instead of 3
+awb drum-kit drums.wav --drums         # the input already is a drum stem
+awb drum-kit a.wav b.wav -o kits/      # one subfolder per track
 ```
 
 Output per file (a 5-minute metal track, about 2 minutes on an Apple M4 Pro):
@@ -169,9 +171,10 @@ fakes; audio I/O and the Demucs and RoFormer wrappers come from stem-split.
 ## Tests
 
 ```bash
-make test/all      # hit finding, ranking and the pipeline with fake models
+make test/all      # from the repository root
 ```
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](../LICENSE).
+

@@ -4,11 +4,12 @@ from pathlib import Path
 
 import numpy as np
 
-from bpm_lock import audio_io, segmentation, stretchers, tempo_map
-from bpm_lock import beats as beats_mod
-from bpm_lock.audio_io import Audio
-from bpm_lock.beats import DynamicProgrammingBeatTracker
-from bpm_lock.pipeline import BpmLocker, Options
+from audio_workbench.bpm_lock import segmentation, stretchers, tempo_map
+from audio_workbench.bpm_lock.pipeline import BpmLocker, Options
+from audio_workbench.core import audio_io
+from audio_workbench.core import beats as beats_mod
+from audio_workbench.core.audio_io import Audio
+from audio_workbench.core.beats import DynamicProgrammingBeatTracker
 
 from fixtures import SR, bass_onsets, drifting_track, kick_times, render_stems, stepped_track
 

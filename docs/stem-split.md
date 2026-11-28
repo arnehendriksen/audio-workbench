@@ -5,13 +5,13 @@ with neural source-separation models: a Mel-Band RoFormer for the vocals and
 [Demucs](https://pypi.org/project/demucs/) for the rest, each stem taken from
 the model that does it best. Each track becomes one folder of stems, with the
 input's sample rate, channel count and length, ready for
-[bpm-lock](https://github.com/mdbtq/bpm-lock)'s stem mode.
+[bpm-lock](bpm-lock.md)'s stem mode.
 
 ## Requirements
 
 - Python 3.10–3.14 (3.12 is the tested version; PyTorch has no wheels for
   3.15 yet). Demucs, audio-separator, PyTorch and their dependencies are
-  installed automatically. `audio-separator[cpu]` is the dependency; on an
+  installed with the `separation` extra. `audio-separator[cpu]` is the dependency; on an
   NVIDIA machine install `audio-separator[gpu]` alongside it for a faster RoFormer.
 - `ffmpeg` / `ffprobe` on PATH (decoding/encoding any format)
 - Apple Silicon (MPS) or an NVIDIA GPU (CUDA) is used automatically; the CPU
@@ -20,26 +20,28 @@ input's sample rate, channel count and length, ready for
   Hugging Face hub and are cached in `~/.cache/huggingface`; a cached model is
   loaded offline afterwards, so no `HF_TOKEN` is needed. The RoFormer weights
   (about 900 MB) come through audio-separator and are cached in
-  `~/.cache/stem-split/audio-separator`.
+  `~/.cache/audio-workbench/audio-separator` (an existing `~/.cache/stem-split/audio-separator` is reused).
 
 ## Install
 
+Part of [audio-workbench](../README.md). Install it with the `separation` extra:
+
 ```bash
-uv tool install --python 3.12 git+https://github.com/mdbtq/stem-split@v0.3.1
+uv tool install --python 3.12 'audio-workbench[separation] @ git+https://github.com/mdbtq/audio-workbench'
 ```
 
-Or with pipx: `pipx install --python python3.12 git+https://github.com/mdbtq/stem-split@v0.3.1`.
-From a local checkout: `make build/install`.
+Without the extra, the command stops with a message that names it.
+`awb stem-split` runs this command; `stem-split` still works as a short form.
 
 ## Usage
 
 ```bash
-stem-split track.flac                       # -> track_stems/{vocals,drums,bass,guitar,piano,other}.flac
-stem-split ~/Music/in -o ~/Music/stems      # whole folder (recursive)
-stem-split track.mp3 -f wav                 # write the stems as WAV
-stem-split track.wav -m htdemucs_ft         # Demucs only: 4 stems, about 2.5x faster
-stem-split track.wav --exact-sum            # stems add up to the mix exactly
-stem-split in/ --json report.json
+awb stem-split track.flac                       # -> track_stems/{vocals,drums,bass,guitar,piano,other}.flac
+awb stem-split ~/Music/in -o ~/Music/stems      # whole folder (recursive)
+awb stem-split track.mp3 -f wav                 # write the stems as WAV
+awb stem-split track.wav -m htdemucs_ft         # Demucs only: 4 stems, about 2.5x faster
+awb stem-split track.wav --exact-sum            # stems add up to the mix exactly
+awb stem-split in/ --json report.json
 ```
 
 Output per file:
@@ -66,18 +68,18 @@ Split first, on the original, then lock the stem folder: one analysis, one time
 map, and every stem stays sample-aligned.
 
 ```bash
-stem-split track.flac -f wav
-bpm-lock track_stems --reference drums
+awb stem-split track.flac -f wav
+awb bpm-lock track_stems --reference drums
 ```
 
 Add `--exact-sum` when the locked stems will be mixed back together and should
 sound like the locked original.
 
 To cut the stems into chunks of a fixed number of beats, all on the same cut
-points, analyse the mix with [beat-split](https://github.com/mdbtq/beat-split)
+points, analyse the mix with [beat-split](beat-split.md)
 and apply its beat map to the stems.
 
-For drum one-shots rather than stems, [drum-kit](https://github.com/mdbtq/drum-kit)
+For drum one-shots rather than stems, [drum-kit](drum-kit.md)
 extracts only the drums, splits them per drum and picks the best hits.
 
 ## Exact sum (`--exact-sum`)
@@ -139,8 +141,8 @@ most of it ending up in `other`. Removing the vocals first does not change that.
 ## Architecture
 
 ```
-cli ─► pipeline.StemSplitter ─► audio_io (ffmpeg)
-                             └─► separators.Separator   (protocol)
+cli ─► pipeline.StemSplitter ─► core.audio_io (ffmpeg)
+                             └─► core.separators.Separator   (protocol)
                                    ├─ DemucsSeparator    (one Demucs model)
                                    ├─ RoformerVocals     (audio-separator, vocals only)
                                    └─ CombinedSeparator  (RoFormer + two Demucs models)
@@ -175,10 +177,10 @@ passes the audio through a private temp folder.
 ## Tests
 
 ```bash
-make test/all      # pipeline and CLI with a fake separator, no model needed
-make test/model    # also runs htdemucs and combined on a short signal (downloads the weights once)
+make test/all      # from the repository root
 ```
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](../LICENSE).
+

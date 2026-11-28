@@ -9,12 +9,12 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-from stem_split import audio_io
-from stem_split.audio_io import Audio
+from audio_workbench.core import audio_io
+from audio_workbench.core.audio_io import Audio
 
-from drum_kit import hits as hitlib
-from drum_kit.hits import PIECES
-from drum_kit.pipeline import DrumKit
+from audio_workbench.drum_kit import hits as hitlib
+from audio_workbench.drum_kit.hits import PIECES
+from audio_workbench.drum_kit.pipeline import DrumKit
 
 SR = 44100
 

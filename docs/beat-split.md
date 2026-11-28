@@ -8,34 +8,36 @@ after a break or an interlude that does not fill a whole chunk, the count
 restarts there by itself. The same beat map can be exported as a MIDI tempo map with
 section markers, so a DAW's grid follows the recording.
 
-Beat tracking comes from [bpm-lock](https://github.com/mdbtq/bpm-lock).
+Beat tracking comes from [bpm-lock](bpm-lock.md).
 
 ## Requirements
 
-- Python ≥ 3.10 (numpy, scipy and bpm-lock are installed automatically)
+- Python ≥ 3.10 (numpy and scipy are installed automatically)
 - `ffmpeg` / `ffprobe` on PATH (decoding/encoding any format)
 - [uv](https://docs.astral.sh/uv/) for the install commands below (or pipx)
 
 ## Install
 
+Part of [audio-workbench](../README.md). Install it:
+
 ```bash
-uv tool install git+https://github.com/mdbtq/beat-split@v0.5.0
+uv tool install git+https://github.com/mdbtq/audio-workbench
 ```
 
-Or with pipx: `pipx install git+https://github.com/mdbtq/beat-split@v0.5.0`.
-From a local checkout: `make build/install`.
+It needs no separation models, so the `separation` extra is optional.
+`awb beat-split` runs this command; `beat-split` still works as a short form.
 
 ## Usage
 
 ```bash
-beat-split analyze track.wav                  # detect beats, write track.wav.beats.json
-beat-split split track.wav -n 16              # 16-beat chunks (4 bars of 4/4)
-beat-split analyze track.wav --downbeat 3     # beat 1 is a pickup: bars start on beat 3
-beat-split split track.wav -n 16 -s 1 -s 0:42.3   # restart the count by hand
-beat-split split track.wav -n 16 --no-sections     # count straight through
-beat-split split stems/*.wav -n 16 -m track.wav.beats.json   # stems, cut like the mix
-beat-split export track.wav                   # MIDI tempo map + section markers for a DAW
-beat-split export track.wav --reaper          # ... plus a ReaScript for REAPER project markers
+awb beat-split analyze track.wav                  # detect beats, write track.wav.beats.json
+awb beat-split split track.wav -n 16              # 16-beat chunks (4 bars of 4/4)
+awb beat-split analyze track.wav --downbeat 3     # beat 1 is a pickup: bars start on beat 3
+awb beat-split split track.wav -n 16 -s 1 -s 0:42.3   # restart the count by hand
+awb beat-split split track.wav -n 16 --no-sections     # count straight through
+awb beat-split split stems/*.wav -n 16 -m track.wav.beats.json   # stems, cut like the mix
+awb beat-split export track.wav                   # MIDI tempo map + section markers for a DAW
+awb beat-split export track.wav --reaper          # ... plus a ReaScript for REAPER project markers
 ```
 
 `split` and `export` use `<file>.beats.json` when it exists and analyse the
@@ -174,7 +176,7 @@ beat map, or add a missed one, and split again. `--no-sections` ignores them all
 Cut stems with the beat map of the full mix (`-m`), so all stems get the same
 cut points: a bass or pad stem cannot be beat-tracked reliably on its own. The
 files must have the same length as the analysed mix (within 50 ms), which holds
-for the output of [stem-split](https://github.com/mdbtq/stem-split).
+for the output of [stem-split](stem-split.md).
 
 ### Equal-length chunks
 
@@ -204,9 +206,9 @@ tempo with bpm-lock first and split its output.
 ## Architecture
 
 ```
-cli ─► beatmap.analyse ─► bpm_lock.beats (tracker) + attack_offset
+cli ─► beatmap.analyse ─► core.beats (tracker) + attack_offset
     │                    └► sections.detect (beat novelty + lift)     → BeatMap ⇄ JSON
-    ├► splitter.plan (beats, starts, size → chunks) ─► splitter.cut ─► bpm_lock.audio_io
+    ├► splitter.plan (beats, starts, size → chunks) ─► splitter.cut ─► core.audio_io
     └► tempomap.export (smoothed beats → tempo, time signature, markers) ─► .tempo.mid
 ```
 
@@ -226,7 +228,7 @@ cli ─► beatmap.analyse ─► bpm_lock.beats (tracker) + attack_offset
 ## Tests
 
 ```bash
-make test/all
+make test/all      # from the repository root
 ```
 
 Chunk planning, lossless cutting, bar-line placement, a tempo map read back
@@ -237,4 +239,5 @@ on the exact bar line. The CLI tests need ffmpeg.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](../LICENSE).
+

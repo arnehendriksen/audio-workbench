@@ -13,21 +13,24 @@ changes, locking each section to its own tempo.
 
 ## Install
 
+Part of [audio-workbench](../README.md). Install it:
+
 ```bash
-pipx install git+https://github.com/mdbtq/bpm-lock@v1.2.2
+uv tool install git+https://github.com/mdbtq/audio-workbench
 ```
 
-Or from a local checkout: `pipx install .`
+It needs no separation models, so the `separation` extra is optional.
+`awb bpm-lock` runs this command; `bpm-lock` still works as a short form.
 
 ## Usage
 
 ```bash
-bpm-lock track.wav                         # detect tempo, round to whole BPM
-bpm-lock track.wav --bpm 174               # force target tempo (most reliable)
-bpm-lock ~/Music/in -o ~/Music/out -j 4    # whole folder, 4 files in parallel
-bpm-lock in/ --bpm 174 -f flac --json report.json
-bpm-lock track.wav --tolerance 3           # keep intentional tempo changes (sections)
-bpm-lock stems/ --reference drums          # stems: one analysis, identical stretch for all
+awb bpm-lock track.wav                         # detect tempo, round to whole BPM
+awb bpm-lock track.wav --bpm 174               # force target tempo (most reliable)
+awb bpm-lock ~/Music/in -o ~/Music/out -j 4    # whole folder, 4 files in parallel
+awb bpm-lock in/ --bpm 174 -f flac --json report.json
+awb bpm-lock track.wav --tolerance 3           # keep intentional tempo changes (sections)
+awb bpm-lock stems/ --reference drums          # stems: one analysis, identical stretch for all
 ```
 
 Output per file:
@@ -129,8 +132,8 @@ options, including `--tolerance`, work the same.
 ## Architecture
 
 ```
-cli ─► pipeline.BpmLocker ─► audio_io (ffmpeg)     (one file, or a stem set + reference)
-                         ├─► beats.BeatTracker      (protocol; DP tracker by default)
+cli ─► pipeline.BpmLocker ─► core.audio_io (ffmpeg) (one file, or a stem set + reference)
+                         ├─► core.beats.BeatTracker (protocol; DP tracker by default)
                          ├─► segmentation           (tempo sections; one section by default)
                          ├─► tempo_map.build        (beats + sections → time map)
                          └─► stretchers.Stretcher   (strategy: rubberband | ffmpeg-rb | wsola)
@@ -162,17 +165,17 @@ Tracker and stretcher are injectable, so alternative implementations
 
 ## See also
 
-- [stem-split](https://github.com/mdbtq/stem-split) – split a track into stems
+- [stem-split](stem-split.md) – split a track into stems
   before locking them with `--stems`.
-- [beat-split](https://github.com/mdbtq/beat-split) – cut a locked track into
+- [beat-split](beat-split.md) – cut a locked track into
   chunks of a fixed number of beats.
-- [drum-kit](https://github.com/mdbtq/drum-kit) – extract the drums and pick the
+- [drum-kit](drum-kit.md) – extract the drums and pick the
   best one-shots per drum.
 
 ## Tests
 
 ```bash
-cd tests && PYTHONPATH=../src python3 -m unittest -v
+make test/all      # from the repository root
 ```
 
 Synthetic tracks with drifting tempo and intentional tempo changes; each backend
@@ -181,4 +184,5 @@ be found within one beat. The Rubber Band test runs only when the CLI is install
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](../LICENSE).
+

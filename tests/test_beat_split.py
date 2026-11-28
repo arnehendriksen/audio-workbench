@@ -10,11 +10,11 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 import numpy as np
-from bpm_lock import audio_io
-from bpm_lock.audio_io import Audio
+from audio_workbench.core import audio_io
+from audio_workbench.core.audio_io import Audio
 
-from beat_split import beatmap, sections, splitter, tempomap
-from beat_split.cli import main
+from audio_workbench.beat_split import beatmap, sections, splitter, tempomap
+from audio_workbench.beat_split.cli import main
 
 SR = 44100
 

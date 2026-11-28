@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-workbench"
+dynamic = ["version"]
+description = "Command-line tools for finished audio: bpm-lock, beat-split, stem-split and drum-kit"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "MDBTQ"}]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+# Neural source separation for stem-split and drum-kit. PyTorch has no wheels
+# for every new Python release yet; 3.12 is the tested one.
+separation = [
+    "demucs>=4.1",
+    "audio-separator[cpu]>=0.48",
+    "audioread",  # imported by audio-separator 0.48 but not declared by it
+]
+
+[project.scripts]
+awb = "audio_workbench.cli:main"
+audio-workbench = "audio_workbench.cli:main"
+# Former standalone executables, kept so existing scripts keep working.
+bpm-lock = "audio_workbench.bpm_lock.cli:main"
+beat-split = "audio_workbench.beat_split.cli:main"
+stem-split = "audio_workbench.stem_split.cli:main"
+drum-kit = "audio_workbench.drum_kit.cli:main"
+
+[project.entry-points."audio_workbench.commands"]
+bpm-lock = "audio_workbench.bpm_lock.cli:command"
+beat-split = "audio_workbench.beat_split.cli:command"
+stem-split = "audio_workbench.stem_split.cli:command"
+drum-kit = "audio_workbench.drum_kit.cli:command"
+
+[project.urls]
+Repository = "https://github.com/mdbtq/audio-workbench"
+
+[tool.setuptools.dynamic]
+version = {attr = "audio_workbench.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
