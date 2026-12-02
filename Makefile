@@ -26,7 +26,7 @@ build/venv-core: ## Create .venv without the separation extra (bpm-lock, beat-sp
 	uv pip install --python $(PYTHON) -e .
 
 .PHONY: build/install
-build/install: ## Install the awb command (and the former tool names) for this user
+build/install: ## Install awb and its short forms (bpm-lock, …) for this user, on PATH from any directory
 	uv tool install --force --python $(PYTHON_VERSION) 'audio-workbench[separation] @ file://$(CURDIR)'
 
 .PHONY: build/uninstall
