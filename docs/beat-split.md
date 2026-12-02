@@ -25,7 +25,7 @@ uv tool install git+https://github.com/mdbtq/audio-workbench
 ```
 
 It needs no separation models, so the `separation` extra is optional.
-`awb beat-split` runs this command; `beat-split` still works as a short form.
+`awb beat-split` runs this command; `beat-split` is its short form.
 
 ## Usage
 

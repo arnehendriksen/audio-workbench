@@ -57,32 +57,14 @@ awb drum-kit track.wav
 awb <command> --help                      # the options of one command
 ```
 
-`audio-workbench` is a long alias of `awb`. The former executables (`bpm-lock`,
-`beat-split`, `stem-split`, `drum-kit`) are still installed as short forms of
-`awb <command>`, so existing scripts keep working.
+`audio-workbench` is a long alias of `awb`. Each command is also installed as
+an executable of its own (`bpm-lock`, `beat-split`, `stem-split`, `drum-kit`),
+a short form of `awb <command>`.
 
 ## Development
 
 Architecture, adding a command and running the tests: see
 [docs/development.md](docs/development.md).
-
-## Coming from the separate tools
-
-This repository replaces [bpm-lock](https://github.com/mdbtq/bpm-lock),
-[beat-split](https://github.com/mdbtq/beat-split),
-[stem-split](https://github.com/mdbtq/stem-split) and
-[drum-kit](https://github.com/mdbtq/drum-kit). Their full history is merged in,
-and their release tags are kept with the tool as prefix (`bpm-lock-v1.2.2`).
-
-- Uninstall the old tools first (`uv tool uninstall bpm-lock` and so on): they
-  install executables with the same names.
-- Options and output are unchanged. `--version` now prints the audio-workbench
-  version.
-- Beat maps (`*.beats.json`) written by beat-split 0.5 are read as before.
-- Model weights cached by stem-split in `~/.cache/stem-split/audio-separator`
-  are reused; new installs cache them in `~/.cache/audio-workbench/audio-separator`.
-- Python imports moved: `bpm_lock` is now `audio_workbench.bpm_lock`, and the
-  shared modules `audio_io`, `beats` and `separators` are in `audio_workbench.core`.
 
 ## License
 

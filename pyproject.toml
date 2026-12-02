@@ -24,7 +24,7 @@ separation = [
 [project.scripts]
 awb = "audio_workbench.cli:main"
 audio-workbench = "audio_workbench.cli:main"
-# Former standalone executables, kept so existing scripts keep working.
+# Short forms of `awb <command>`.
 bpm-lock = "audio_workbench.bpm_lock.cli:main"
 beat-split = "audio_workbench.beat_split.cli:main"
 stem-split = "audio_workbench.stem_split.cli:main"

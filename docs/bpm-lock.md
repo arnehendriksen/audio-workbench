@@ -20,7 +20,7 @@ uv tool install git+https://github.com/mdbtq/audio-workbench
 ```
 
 It needs no separation models, so the `separation` extra is optional.
-`awb bpm-lock` runs this command; `bpm-lock` still works as a short form.
+`awb bpm-lock` runs this command; `bpm-lock` is its short form.
 
 ## Usage
 

@@ -31,7 +31,7 @@ uv tool install --python 3.12 'audio-workbench[separation] @ git+https://github.
 ```
 
 Without the extra, the command stops with a message that names it.
-`awb stem-split` runs this command; `stem-split` still works as a short form.
+`awb stem-split` runs this command; `stem-split` is its short form.
 
 ## Usage
 
