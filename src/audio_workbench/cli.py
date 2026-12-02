@@ -16,7 +16,7 @@ def _prog() -> str:
 
 def _usage(prog: str, registry: Registry) -> str:
     lines = [f"usage: {prog} [--version] [-h] <command> [options]", "",
-             "Command-line tools for finished audio.", "", "commands:"]
+             "Purpose-built audio tools for practical workflows.", "", "commands:"]
     commands = []
     for name in registry.names():
         try:

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "audio-workbench"
 dynamic = ["version"]
-description = "Command-line tools for finished audio: bpm-lock, beat-split, stem-split and drum-kit"
+description = "Purpose-built audio tools for practical workflows: bpm-lock, beat-split, stem-split and drum-kit"
 requires-python = ">=3.10"
 readme = "README.md"
 license = {text = "MIT"}

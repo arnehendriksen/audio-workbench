@@ -1,2 +1,2 @@
-"""audio-workbench: command-line tools for finished audio, behind one executable."""
+"""audio-workbench: purpose-built audio tools for practical workflows, under one executable."""
 __version__ = "0.1.0"

@@ -1,17 +1,30 @@
-# audio-workbench
+# Audio Workbench
 
-Command-line tools for finished audio, behind one executable: `awb`.
+Purpose-built audio tools for practical workflows, unified under one executable: `awb`.
 
 | Command | What it does |
 |---------|--------------|
-| [`awb bpm-lock`](docs/bpm-lock.md) | Locks a track to one fixed tempo by time-stretching each beat interval onto a uniform grid, pitch unchanged. Removes drift, keeps the groove; can keep intentional tempo changes as sections and apply one time map to a set of stems. |
-| [`awb beat-split`](docs/beat-split.md) | Splits tracks into chunks of a fixed number of beats via an inspectable beat map; applies one map to the stems of a mix and exports it as a MIDI tempo map. |
-| [`awb stem-split`](docs/stem-split.md) | Splits a track into vocals, drums, bass, guitar, piano and other with neural separation models (Mel-Band RoFormer for vocals, Demucs for the rest). |
-| [`awb drum-kit`](docs/drum-kit.md) | Extracts the drums, separates them per drum and writes the best one-shots of each. |
+| [`awb bpm-lock`](docs/bpm-lock.md) | Puts a drifting track on one fixed tempo, so it lines up with a DAW grid. Pitch and groove stay; intentional tempo changes can stay as sections; a set of stems gets one identical stretch. |
+| [`awb beat-split`](docs/beat-split.md) | Cuts tracks into bars, phrases or sections, and the stems of a mix at the same points. The beat map can be checked before cutting and exported as a MIDI tempo map. |
+| [`awb stem-split`](docs/stem-split.md) | Splits a track into vocals, drums, bass, guitar, piano and other: one folder per track, ready for bpm-lock's stem mode. |
+| [`awb drum-kit`](docs/drum-kit.md) | Pulls the drums out of a track and writes the best one-shots per drum: kick, snare, toms, hihat, ride, crash. |
 
-Each command stands on its own; none is a fixed step after another. They share
-the parts where they meet: audio I/O, beat tracking and source separation live
-in `audio_workbench.core`.
+Each command stands on its own; none is a fixed step after another.
+
+## Typical workflows
+
+```bash
+# equal-length 4-bar loops from a track without a click
+awb bpm-lock track.wav --bpm 174                  # -> track_locked.wav
+awb beat-split split track_locked.wav -n 16       # -> track_locked_beats16/
+
+# stems on one fixed tempo, for a remix
+awb stem-split track.flac                         # -> track_stems/
+awb bpm-lock track_stems/ --reference drums       # -> track_stems/*_locked.flac
+
+# a drum kit from a reference track
+awb drum-kit track.wav                            # -> track_drumkit/
+```
 
 ## Requirements
 
@@ -48,6 +61,11 @@ awb <command> --help                      # the options of one command
 `beat-split`, `stem-split`, `drum-kit`) are still installed as short forms of
 `awb <command>`, so existing scripts keep working.
 
+## Development
+
+Architecture, adding a command and running the tests: see
+[docs/development.md](docs/development.md).
+
 ## Coming from the separate tools
 
 This repository replaces [bpm-lock](https://github.com/mdbtq/bpm-lock),
@@ -65,44 +83,6 @@ and their release tags are kept with the tool as prefix (`bpm-lock-v1.2.2`).
   are reused; new installs cache them in `~/.cache/audio-workbench/audio-separator`.
 - Python imports moved: `bpm_lock` is now `audio_workbench.bpm_lock`, and the
   shared modules `audio_io`, `beats` and `separators` are in `audio_workbench.core`.
-
-## Architecture
-
-```
-awb ─► cli.main ─► command.Registry ─► entry points "audio_workbench.commands"
-                                         ├─ bpm_lock.cli.command
-                                         ├─ beat_split.cli.command
-                                         ├─ stem_split.cli.command
-                                         └─ drum_kit.cli.command
-                                                 │
-                                                 ▼
-                                    core: audio_io · beats · separators
-```
-
-Every command is a `Command(name, summary, run)` registered as an entry point.
-The dispatcher knows no concrete command and imports only the one it runs, so
-a command whose extra is missing does not affect the others. Each command
-parses its own options.
-
-### Adding a command
-
-1. Create `src/audio_workbench/<name>/` with a `cli.py` that defines
-   `main(argv, prog)` and `command = Command("<name>", "<summary>", main)`.
-2. Register it in `pyproject.toml` under
-   `[project.entry-points."audio_workbench.commands"]`.
-3. Put code that another command could use in `core`, not in the command.
-4. Add `tests/test_<name>.py` and `docs/<name>.md`.
-
-A separate package can register a command in the same entry-point group.
-
-## Development
-
-```bash
-make build/venv     # .venv with all extras, editable
-make test/all       # all tests, no model needed
-make test/core      # the same without the separation extra
-make test/model     # also run the real separation models (downloads the weights once)
-```
 
 ## License
 
