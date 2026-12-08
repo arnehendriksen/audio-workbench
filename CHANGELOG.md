@@ -7,6 +7,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 The history of the tools before they were merged is in
 [docs/changelog](docs/changelog).
 
+## [0.1.1] - 2026-12-08
+
+### Changed
+- Updated repository URLs, license attribution, and package author metadata
+  for the move to `arnehendriksen/audio-workbench`.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

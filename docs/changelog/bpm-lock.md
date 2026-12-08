@@ -87,10 +87,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - CLI with batch folders, parallel jobs, output format selection, JSON report
   and post-processing verification.
 
-[1.2.2]: https://github.com/mdbtq/bpm-lock/releases/tag/v1.2.2
-[1.2.1]: https://github.com/mdbtq/bpm-lock/releases/tag/v1.2.1
-[1.2.0]: https://github.com/mdbtq/bpm-lock/releases/tag/v1.2.0
-[1.1.1]: https://github.com/mdbtq/bpm-lock/releases/tag/v1.1.1
-[1.1.0]: https://github.com/mdbtq/bpm-lock/releases/tag/v1.1.0
-[1.0.1]: https://github.com/mdbtq/bpm-lock/releases/tag/v1.0.1
-[1.0.0]: https://github.com/mdbtq/bpm-lock/releases/tag/v1.0.0
+[1.2.2]: https://github.com/arnehendriksen/audio-workbench/releases/tag/bpm-lock-v1.2.2
+[1.2.1]: https://github.com/arnehendriksen/audio-workbench/releases/tag/bpm-lock-v1.2.1
+[1.2.0]: https://github.com/arnehendriksen/audio-workbench/releases/tag/bpm-lock-v1.2.0
+[1.1.1]: https://github.com/arnehendriksen/audio-workbench/releases/tag/bpm-lock-v1.1.1
+[1.1.0]: https://github.com/arnehendriksen/audio-workbench/releases/tag/bpm-lock-v1.1.0
+[1.0.1]: https://github.com/arnehendriksen/audio-workbench/commit/33bca177a8613d2eefdfa0b9ffba4e2d89b9f012
+[1.0.0]: https://github.com/arnehendriksen/audio-workbench/releases/tag/bpm-lock-v1.0.0
