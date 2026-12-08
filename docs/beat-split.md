@@ -21,7 +21,7 @@ Beat tracking comes from [bpm-lock](bpm-lock.md).
 Part of [audio-workbench](../README.md). Install it:
 
 ```bash
-uv tool install git+https://github.com/mdbtq/audio-workbench
+uv tool install git+https://github.com/arnehendriksen/audio-workbench
 ```
 
 It needs no separation models, so the `separation` extra is optional.

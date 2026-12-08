@@ -27,7 +27,7 @@ input's sample rate, channel count and length, ready for
 Part of [audio-workbench](../README.md). Install it with the `separation` extra:
 
 ```bash
-uv tool install --python 3.12 'audio-workbench[separation] @ git+https://github.com/mdbtq/audio-workbench'
+uv tool install --python 3.12 'audio-workbench[separation] @ git+https://github.com/arnehendriksen/audio-workbench'
 ```
 
 Without the extra, the command stops with a message that names it.

@@ -37,10 +37,10 @@ awb drum-kit track.wav                            # -> track_drumkit/
 
 ```bash
 # all commands
-uv tool install --python 3.12 'audio-workbench[separation] @ git+https://github.com/mdbtq/audio-workbench'
+uv tool install --python 3.12 'audio-workbench[separation] @ git+https://github.com/arnehendriksen/audio-workbench'
 
 # only bpm-lock and beat-split, without PyTorch and the separation models
-uv tool install git+https://github.com/mdbtq/audio-workbench
+uv tool install git+https://github.com/arnehendriksen/audio-workbench
 ```
 
 From a local checkout: `make build/install`. Without the `separation` extra,
