@@ -1,5 +1,7 @@
 # Audio Workbench
 
+![Audio Workbench](.github/social-preview.jpg)
+
 Purpose-built audio tools for practical workflows, unified under one executable: `awb`.
 
 | Command | What it does |
